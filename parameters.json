@@ -9,7 +9,7 @@
       "value": "dev"
     },
     "vmSize": {
-      "value": "Standard_B2s"
+      "value": "Standard_B1s"
     }
   }
 }

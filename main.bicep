@@ -139,13 +139,10 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
     osProfile: {
       computerName: vmName
       adminUsername: 'azureuser'
+      adminPassword: 'P@ssw0rd${uniqueString(resourceGroup().id)}!'
       linuxConfiguration: {
         disablePasswordAuthentication: false
         provisionVMAgent: true
-      }
-      adminPasswordOrKey: {
-        administratorAccountType: 'password'
-        password: 'P@ssw0rd${uniqueString(resourceGroup().id)}!'
       }
     }
     storageProfile: {
@@ -158,7 +155,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2023-07-01' = {
       osDisk: {
         createOption: 'FromImage'
         managedDisk: {
-          storageAccountType: 'Premium_LRS'
+          storageAccountType: 'Standard_LRS'
         }
       }
     }
